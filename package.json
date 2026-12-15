@@ -21,6 +21,7 @@
     "@feltdb/commerce": "file:vendor/feltdb-commerce-0.1.0.tgz",
     "@feltdb/feltkit": "0.6.6",
     "@feltdb/raster": "file:vendor/feltdb-raster-0.2.0.tgz",
+    "expo": "^58.1.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
