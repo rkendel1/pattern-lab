@@ -211,7 +211,8 @@ test("exports: PNG at the export's own size; a seamless tile only when the patte
     const ada = t.as("ada");
     const social = await ada.action(api.exports.render, { recipe: json, kind: "social-portrait", title: "Rivers" });
     assert.deepEqual([social.widthPx, social.heightPx], [1080, 1350]);
-    const png = Buffer.from(await (await fetch(social.url.startsWith("http") ? social.url : `http://localhost${social.url}`).catch(() => null))?.arrayBuffer?.() ?? []);
+    const body = await (await fetch(social.url.startsWith("http") ? social.url : `http://localhost${social.url}`).catch(() => null))?.arrayBuffer?.();
+    const png = body ? Buffer.from(body) : Buffer.alloc(0);
     if (png.length) assert.equal(png.subarray(1, 4).toString(), "PNG");
     // Truchet repeats; a mandala does not.
     let tileRecipe = recipe, s = 0;
