@@ -43,6 +43,7 @@ export const render = app.action({
     const bad = invalidRecipe(recipe);
     if (bad) return fail("INVALID_ARGUMENT", `That pattern is not valid (${bad}).`);
     const kind = exportById(a.kind)!;
+    if (kind.price) return fail("FAILED_PRECONDITION", "That download is not available yet.");
     const w = a.kind === "png" && a.widthPx ? a.widthPx : kind.widthPx;
     const h = a.kind === "png" && a.heightPx ? a.heightPx : kind.heightPx;
     if (w * h > MAX_PIXELS) return fail("INVALID_ARGUMENT", "That size is too big (48 megapixels at most).");

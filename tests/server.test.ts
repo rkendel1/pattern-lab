@@ -12,6 +12,7 @@ import type { Op } from "../shared/engine/types.js";
 import { build } from "../shared/engine/recipe.js";
 import { renderRecipe } from "../feltkit/render/pattern.js";
 import { PNG } from "pngjs";
+import { EXPORTS } from "../shared/exports.js";
 
 async function open(): Promise<TestApp> {
   const t = await createTestApp();
@@ -213,6 +214,7 @@ test("exports: PNG at the export's own size; a seamless tile only when the patte
     const ada = t.as("ada");
     const social = await ada.action(api.exports.render, { recipe: json, kind: "social-portrait", title: "Rivers" });
     assert.deepEqual([social.widthPx, social.heightPx], [1080, 1350]);
+    assert.ok(EXPORTS.every((e) => e.price === null), "every download is free today (paid digital products are modelled, not sold)");
     assert.ok(social.bytes > 10_000 && /^[0-9a-f]{64}$/.test(social.sha256), "a real file was stored");
     // Truchet repeats; a mandala does not.
     let tileRecipe = recipe, s = 0;
