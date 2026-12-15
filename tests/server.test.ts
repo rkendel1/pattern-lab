@@ -10,6 +10,8 @@ import { surprise } from "../shared/engine/surprise.js";
 import { sessionRecipe, contributions, type OpRow } from "../shared/session.js";
 import type { Op } from "../shared/engine/types.js";
 import { build } from "../shared/engine/recipe.js";
+import { renderRecipe } from "../feltkit/render/pattern.js";
+import { PNG } from "pngjs";
 
 async function open(): Promise<TestApp> {
   const t = await createTestApp();
@@ -211,15 +213,31 @@ test("exports: PNG at the export's own size; a seamless tile only when the patte
     const ada = t.as("ada");
     const social = await ada.action(api.exports.render, { recipe: json, kind: "social-portrait", title: "Rivers" });
     assert.deepEqual([social.widthPx, social.heightPx], [1080, 1350]);
-    const body = await (await fetch(social.url.startsWith("http") ? social.url : `http://localhost${social.url}`).catch(() => null))?.arrayBuffer?.();
-    const png = body ? Buffer.from(body) : Buffer.alloc(0);
-    if (png.length) assert.equal(png.subarray(1, 4).toString(), "PNG");
+    assert.ok(social.bytes > 10_000 && /^[0-9a-f]{64}$/.test(social.sha256), "a real file was stored");
     // Truchet repeats; a mandala does not.
     let tileRecipe = recipe, s = 0;
     while (build(tileRecipe, { hw: 0.2, hh: 0.2 }).mode !== "truchet") tileRecipe = surprise(++s * 31, { family: "geometry" });
     const tile = await ada.action(api.exports.render, { recipe: JSON.stringify(tileRecipe), kind: "tile" });
     assert.equal(tile.seamless, true);
     assert.equal(tile.widthPx, 2048);
+    // Seamless in the pixels, not just in name: placed side by side (and above each other), the tile's last column
+    // meets its first as smoothly as any two neighbouring columns inside it. The same pattern cut at a size that is
+    // not its period (a plain export) has a visible seam there.
+    const seam = async (opts: { tile?: boolean }) => {
+      const png = PNG.sync.read((await renderRecipe(tileRecipe, 512, 512, opts)).bytes);
+      const px = (x: number, y: number) => (y * png.width + x) * 4;
+      const colDiff = (a: number, b: number) => { let d = 0; for (let y = 0; y < png.height; y++) for (let c = 0; c < 3; c++) d += Math.abs(png.data[px(a, y) + c]! - png.data[px(b, y) + c]!); return d / png.height; };
+      const rowDiff = (a: number, b: number) => { let d = 0; for (let x = 0; x < png.width; x++) for (let c = 0; c < 3; c++) d += Math.abs(png.data[px(x, a) + c]! - png.data[px(x, b) + c]!); return d / png.width; };
+      let inner = 0;
+      for (let i = 1; i < png.width; i++) inner += colDiff(i - 1, i) + rowDiff(i - 1, i);
+      inner /= 2 * (png.width - 1);
+      return { across: colDiff(png.width - 1, 0), down: rowDiff(png.height - 1, 0), inner };
+    };
+    const tiled = await seam({ tile: true });
+    const cut = await seam({});
+    console.log(`tile seam (mean RGB step): across ${tiled.across.toFixed(1)}, down ${tiled.down.toFixed(1)}, inside ${tiled.inner.toFixed(1)}; plain cut: across ${cut.across.toFixed(1)}, down ${cut.down.toFixed(1)}`);
+    assert.ok(tiled.across <= tiled.inner * 2.5 && tiled.down <= tiled.inner * 2.5, `tile seam ${JSON.stringify(tiled)}`);
+    assert.ok(Math.max(cut.across, cut.down) > Math.max(tiled.across, tiled.down) * 2, `a plain cut should show a seam: ${JSON.stringify(cut)} vs ${JSON.stringify(tiled)}`);
     let mandala = recipe;
     while (build(mandala, { hw: 0.2, hh: 0.2 }).mode !== "mandala") mandala = surprise(++s * 31, { family: "geometry" });
     await assert.rejects(ada.action(api.exports.render, { recipe: JSON.stringify(mandala), kind: "tile" }), /does not repeat/);
