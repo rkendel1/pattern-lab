@@ -13,7 +13,7 @@
     "build:ios": "feltkit build ios",
     "typecheck:native": "node scripts/typecheck-native.mjs",
     "samples": "node --import tsx scripts/samples.mts",
-    "screenshots": "node --import tsx scripts/screens/run.mts"
+    "screenshots": "NODE_USE_ENV_PROXY=0 node --import tsx scripts/screens/run.mts"
   },
   "dependencies": {
     "@appport/prodigi": "file:vendor/appport-prodigi-0.1.0.tgz",

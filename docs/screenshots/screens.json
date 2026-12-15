@@ -1,0 +1,315 @@
+{
+  "at": "2026-12-15T03:08:53.525Z",
+  "ok": true,
+  "failure": null,
+  "steps": [
+    {
+      "file": "01-play-first-launch.png",
+      "caption": "First launch: a pattern, ready to touch, with one line of hint",
+      "phone": "phone A"
+    },
+    {
+      "file": "02-play-pushed.png",
+      "caption": "Dragged a finger across: the pattern follows it (Push brush, the default)",
+      "phone": "phone A"
+    },
+    {
+      "file": "03-play-swirled.png",
+      "caption": "Swirl brush: finger down at the eye, sweep around it",
+      "phone": "phone A"
+    },
+    {
+      "file": "04-play-twisted.png",
+      "caption": "Two fingers: spread to explode, turn to twist",
+      "phone": "phone A"
+    },
+    {
+      "file": "05-play-recolored-rerolled.png",
+      "caption": "Tap: recolour a shape. Double tap: re-roll that area",
+      "phone": "phone A"
+    },
+    {
+      "file": "06-play-magic.png",
+      "caption": "Magic: the named actions (Swirl it, Mix it up, Explode it, …) and keep-part-of-it choices",
+      "phone": "phone A"
+    },
+    {
+      "file": "07-play-tune.png",
+      "caption": "Tune: density, detail, wildness, weight; colours; style",
+      "phone": "phone A"
+    },
+    {
+      "file": "08-play-symmetric.png",
+      "caption": "After “Make it symmetrical”",
+      "phone": "phone A"
+    },
+    {
+      "file": "09-play-surprise.png",
+      "caption": "Surprise me: something new (the last one is kept)",
+      "phone": "phone A"
+    },
+    {
+      "file": "10-play-saved-locally.png",
+      "caption": "Save with no account: kept on this phone",
+      "phone": "phone A"
+    },
+    {
+      "file": "11-share-no-account.png",
+      "caption": "Share: a picture made on the phone (no account), links and downloads after signing in",
+      "phone": "phone A"
+    },
+    {
+      "file": "12-variations.png",
+      "caption": "Variations of the current pattern; tap one to keep playing with it",
+      "phone": "phone A"
+    },
+    {
+      "file": "13-history-steps.png",
+      "caption": "History: every step, tap one to go back to it",
+      "phone": "phone A"
+    },
+    {
+      "file": "14-creations-signed-out.png",
+      "caption": "My Creations before signing in: everything kept on this phone",
+      "phone": "phone A"
+    },
+    {
+      "file": "15-history-versions.png",
+      "caption": "Saved versions as a tree: open one to branch, or compare",
+      "phone": "phone A"
+    },
+    {
+      "file": "16-history-branch.png",
+      "caption": "Opening an earlier version and changing it saved a branch (version 3 from 1)",
+      "phone": "phone A"
+    },
+    {
+      "file": "17-compare.png",
+      "caption": "Compare a version with now",
+      "phone": "phone A"
+    },
+    {
+      "file": "18-share-public.png",
+      "caption": "Share: public in Explore, remixing allowed; the link opens this pattern only",
+      "phone": "phone A"
+    },
+    {
+      "file": "19-explore-community.png",
+      "caption": "Explore: day, featured, styles, palettes, and community patterns (no likes or counts)",
+      "phone": "phone B"
+    },
+    {
+      "file": "20-open-shared.png",
+      "caption": "Opening a shared link: Ada's pattern, remixable",
+      "phone": "phone B"
+    },
+    {
+      "file": "21-remix.png",
+      "caption": "Sam's remix: a new creation of Sam's that keeps where it came from",
+      "phone": "phone B"
+    },
+    {
+      "file": "22-session-host.png",
+      "caption": "Ada's session: her turn; the invite went out through the share sheet",
+      "phone": "phone A"
+    },
+    {
+      "file": "23-guest-invited.png",
+      "caption": "A friend opens the link: no account, just a name",
+      "phone": "phone C (guest)"
+    },
+    {
+      "file": "24-guest-watching.png",
+      "caption": "Lee is in, watching Ada's turn",
+      "phone": "phone C (guest)"
+    },
+    {
+      "file": "25-guest-turn.png",
+      "caption": "Ada passed the turn: Lee sees her change live and it's now his turn",
+      "phone": "phone C (guest)"
+    },
+    {
+      "file": "26-host-sees-guest.png",
+      "caption": "Ada sees Lee's swirl as it lands, and who changed what",
+      "phone": "phone A"
+    },
+    {
+      "file": "27-guest-removed.png",
+      "caption": "Ada removed Lee: his link is revoked and the session is closed to him",
+      "phone": "phone C (guest)"
+    },
+    {
+      "file": "28-revoked-link.png",
+      "caption": "Opening the revoked link again: refused",
+      "phone": "phone C again"
+    },
+    {
+      "file": "29-challenge-entry.png",
+      "caption": "Mo plays from the same start and submits; entries stay hidden until voting",
+      "phone": "phone D (guest)"
+    },
+    {
+      "file": "30-challenge-vote.png",
+      "caption": "Voting: everyone sees all entries, one vote each, not for their own",
+      "phone": "phone D (guest)"
+    },
+    {
+      "file": "31-challenge-results.png",
+      "caption": "Results",
+      "phone": "phone D (guest)"
+    },
+    {
+      "file": "32-shop.png",
+      "caption": "Shop: the pattern on each product's own shape",
+      "phone": "phone A"
+    },
+    {
+      "file": "33-shop-more.png",
+      "caption": "Canvas and phone cases",
+      "phone": "phone A"
+    },
+    {
+      "file": "34-order-poster.png",
+      "caption": "Order: 18 × 24 poster, live price from the shared order service (test mode)",
+      "phone": "phone A"
+    },
+    {
+      "file": "35-order-poster-landscape.png",
+      "caption": "Turned to landscape: more pattern, nothing stretched",
+      "phone": "phone A"
+    },
+    {
+      "file": "36-order-case.png",
+      "caption": "Phone case: always portrait, camera opening shown",
+      "phone": "phone A"
+    },
+    {
+      "file": "37-orders.png",
+      "caption": "Orders: paid (Stripe stand-in), sent to the printer (Prodigi simulator)",
+      "phone": "phone A"
+    }
+  ],
+  "checks": [
+    {
+      "name": "first launch shows a playable pattern with no changes",
+      "ok": true,
+      "detail": "flow"
+    },
+    {
+      "name": "one-finger drag pushes the pattern (a drag op)",
+      "ok": true,
+      "detail": "drag"
+    },
+    {
+      "name": "sweeping round with the Swirl brush swirls it",
+      "ok": true,
+      "detail": "{\"k\":\"swirl\",\"x\":0,\"y\":-0.264,\"r\":0.505,\"a\":8.927}"
+    },
+    {
+      "name": "two fingers spreading explode the pattern there (pinch, s > 0)",
+      "ok": true,
+      "detail": "{\"k\":\"pinch\",\"x\":0,\"y\":0.33,\"r\":0.18,\"s\":1.565}"
+    },
+    {
+      "name": "two fingers turning twist it",
+      "ok": true,
+      "detail": "{\"k\":\"twist\",\"x\":0,\"y\":-0.661,\"r\":0.432,\"a\":1.555}"
+    },
+    {
+      "name": "a tap changes the colour of the shape under it",
+      "ok": true,
+      "detail": "{\"k\":\"recolor\",\"id\":\"l171\",\"ink\":0}"
+    },
+    {
+      "name": "a double tap re-rolls that area (one reseed op, no recolour)",
+      "ok": true,
+      "detail": "drag,swirl,pinch,twist,recolor,reseed"
+    },
+    {
+      "name": "undo takes back the last changes (kept for redo)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "redo puts one back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "“Make it symmetrical” adds a kaleidoscope",
+      "ok": true,
+      "detail": "{\"k\":\"mirror\",\"mode\":\"kaleido\",\"n\":6,\"at\":2.269}"
+    },
+    {
+      "name": "Surprise me makes a whole new pattern",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the previous pattern comes back unchanged (never lost)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Save with no account keeps it on the phone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "“Send a picture” makes a PNG on the phone and opens the share sheet",
+      "ok": true,
+      "detail": "{\"uri\":\"blob:http://localhost:4390/ab240b0b-670b-4806-917c-f21a786a2ac1\",\"mimeType\":\"image/png\"}"
+    },
+    {
+      "name": "saving to the account makes version 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sharing gives a link with a share code",
+      "ok": true,
+      "detail": "“My first pattern”, a pattern I made in Pattern Lab: patternlab://open/66d7408f98f869a5a2f3777de5910547\n(or open Pattern Lab → Shared → Open a shared pattern, and enter 66d7408f98f869a5a2f3777de5910547)"
+    },
+    {
+      "name": "remix creates the remixer's own creation with lineage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "starting a session gives an invitation link",
+      "ok": true,
+      "detail": "Make a pattern with me in Pattern Lab: “My first pattern”. Open this on your pho"
+    },
+    {
+      "name": "both phones hold the same ordered changes (host's push, guest's swirl)",
+      "ok": true,
+      "detail": "1:Ada Lovelace, 2:Lee"
+    },
+    {
+      "name": "a removed guest loses access at once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the revoked invitation can't be used again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "challenge: entries, voting and results across two phones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paying starts a (test) checkout after the artwork is uploaded and the print drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the order reached the (simulated) printer exactly once",
+      "ok": true,
+      "detail": "ord_1000000"
+    }
+  ],
+  "errors": []
+}

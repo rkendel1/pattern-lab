@@ -298,7 +298,7 @@ function Gone({ message }: { message: string }) {
     <View style={styles.fill}>
       <Header title="Together" />
       <Screen>
-        <Note tone="bad">{/forbidden|removed|not found|no such/i.test(message) ? "You can't open this session any more (it may have ended, or the host removed you)." : message}</Note>
+        <Note tone="bad">{/forbidden|removed|not found|no such|authenticat|sign in/i.test(message) ? "You can't open this session any more (it may have ended, or the host removed you)." : message}</Note>
       </Screen>
     </View>
   );

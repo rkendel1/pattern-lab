@@ -100,7 +100,7 @@ export function build(recipe: Recipe, frame: Frame, opts: BuildOptions = {}): Bu
         elements = applyWarp(elements, op, period);
         break;
       case "mirror":
-        elements = applyMirror(elements, op.mode, op.n);
+        elements = applyMirror(elements, op.mode, op.n, op.at);
         break;
       case "recolor":
         recolor.set(op.id, op.ink);
@@ -158,7 +158,7 @@ export function invalidRecipe(r: unknown): string | null {
         case "param":
           return ["density", "complexity", "variation", "weight"].includes(o.key) && num(o.value, 0, 1);
         case "mirror":
-          return ["x", "y", "quad", "kaleido"].includes(o.mode) && (o.n === undefined || (Number.isInteger(o.n) && o.n >= 2 && o.n <= 16));
+          return ["x", "y", "quad", "kaleido"].includes(o.mode) && (o.n === undefined || (Number.isInteger(o.n) && o.n >= 2 && o.n <= 16)) && (o.at === undefined || num(o.at, -7, 7));
         default:
           return false;
       }

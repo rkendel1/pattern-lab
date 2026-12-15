@@ -184,6 +184,27 @@ function smooth(t: number): number {
   return c * c * (3 - 2 * c);
 }
 
+/**
+ * The start angle of the kaleidoscope wedge (0 ≤ angle-at ≤ π/n) that holds the most of the drawing near the middle,
+ * so "Make it symmetrical" repeats what is there instead of an empty slice. Deterministic for given elements.
+ */
+export function busiestWedge(elements: Element[], n: number, steps = 36): number {
+  const wedge = Math.PI / Math.max(2, Math.min(16, Math.round(n)));
+  const angles: number[] = [];
+  for (const e of elements) for (const p of e.paths) for (let i = 0; i < p.length; i += 2) {
+    const x = p[i]!, y = p[i + 1]!;
+    if (x * x + y * y < 1) angles.push(Math.atan2(y, x));
+  }
+  let best = 0, bestCount = -1;
+  for (let k = 0; k < steps; k++) {
+    const at = -Math.PI + (2 * Math.PI * k) / steps;
+    let count = 0;
+    for (const a of angles) { const d = (((a - at) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); if (d <= wedge) count++; }
+    if (count > bestCount) (best = at), (bestCount = count);
+  }
+  return Math.round(best * 1000) / 1000;
+}
+
 /** Applies one warp to every element (new arrays; the input is not changed). */
 export function applyWarp(elements: Element[], op: Warp, period: Period | null): Element[] {
   const { fn, reach } = pointFn(clampWarp(op), period);
@@ -215,7 +236,15 @@ function overlaps(p: number[], b: { x0: number; y0: number; x1: number; y1: numb
  * rotations), so the result is exactly symmetric. Copies keep their element's id with a suffix, so recolouring an
  * element recolours all of its reflections.
  */
-export function applyMirror(elements: Element[], mode: "x" | "y" | "quad" | "kaleido", n = 6): Element[] {
+export function applyMirror(elements: Element[], mode: "x" | "y" | "quad" | "kaleido", n = 6, at = 0): Element[] {
+  if (mode === "kaleido" && at) {
+    // The kaleidoscope's source wedge starts at angle `at` instead of 0: turn the pattern by -at, mirror, turn back.
+    const turn = (list: Element[], a: number) => {
+      const c = Math.cos(a), s = Math.sin(a);
+      return list.map((e) => ({ ...e, paths: e.paths.map((p) => { const q = new Array<number>(p.length); for (let i = 0; i < p.length; i += 2) { q[i] = p[i]! * c - p[i + 1]! * s; q[i + 1] = p[i]! * s + p[i + 1]! * c; } return q; }) }));
+    };
+    return turn(applyMirror(turn(elements, -at), mode, n, 0), at);
+  }
   const clip = (e: Element, nx: number, ny: number): Element => ({ ...e, paths: e.paths.flatMap((p) => clipHalfPlane(p, e.fill, nx, ny, 0)) });
   const map = (e: Element, tag: string, f: (x: number, y: number) => [number, number], reverse: boolean): Element => ({
     ...e,

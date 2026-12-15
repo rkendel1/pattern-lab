@@ -25,7 +25,7 @@ export const CANVAS_BUILD = { resample: true, maxSeg: 0.02 } as const;
 /** What appending `op` does to already-built elements, or null when the artwork must be rebuilt. */
 export function extend(b: Built, op: Op): Built | null {
   if (isWarp(op)) return { ...b, elements: applyWarp(b.elements, op, null) };
-  if (op.k === "mirror") return { ...b, elements: applyMirror(b.elements, op.mode, op.n) };
+  if (op.k === "mirror") return { ...b, elements: applyMirror(b.elements, op.mode, op.n, op.at) };
   if (op.k === "recolor") return { ...b, elements: b.elements.map((e) => (baseId(e.id) === op.id ? { ...e, ink: op.ink } : e)) };
   // A palette with the same number of inks only changes colours (the generators draw with ink indices).
   if (op.k === "palette" && op.palette.inks.length === b.palette.inks.length) return { ...b, palette: op.palette };

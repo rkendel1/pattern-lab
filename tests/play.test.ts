@@ -200,3 +200,34 @@ test("a picture made on the phone (no zlib) is a valid PNG of the pattern", asyn
   assert.ok(seen.size > 5, `only ${seen.size} colours`);
   console.log(`  on-device picture 540×675: ${ms.toFixed(0)} ms in Node, ${(bytes.length / 1e6).toFixed(2)} MB`);
 });
+
+test("“Make it symmetrical” repeats the busiest slice of the drawing, and rebuilds exactly", () => {
+  // Drawing near the middle (inside the unit circle, where the kaleidoscope's copies meet): vertices there.
+  const ink = (els: ReturnType<typeof build>["elements"]) => {
+    let n = 0;
+    for (const e of els) for (const p of e.paths) for (let i = 0; i < p.length; i += 2) if (p[i]! * p[i]! + p[i + 1]! * p[i + 1]! < 1) n++;
+    return n;
+  };
+  let better = 0;
+  for (const family of FAMILIES) {
+    for (const seed of [3, 11, 29]) {
+      // An off-centre swirl leaves most of the drawing on one side: the case where wedge 0 can be nearly empty.
+      const r0: Recipe = { ...surprise(seed, { family }), ops: [{ k: "swirl", x: -0.3, y: -0.3, r: 0.6, a: 6 }] };
+      const op = actionOp("symmetry", r0, seed) as Extract<Op, { k: "mirror" }>;
+      assert.equal(op.mode, "kaleido");
+      assert.equal(typeof op.at, "number");
+      const chosen = build({ ...r0, ops: [...r0.ops, op] }, frame, CANVAS_BUILD).elements;
+      const plain = build({ ...r0, ops: [...r0.ops, { ...op, at: undefined }] }, frame, CANVAS_BUILD).elements;
+      assert.ok(ink(chosen) >= ink(plain) * 0.9, `${family}/${seed}: chosen slice should hold about as much as wedge 0 or more`);
+      if (ink(chosen) > ink(plain) * 1.2) better++;
+      // The canvas extends with it and lands on exactly the full build.
+      const m = new CanvasModel();
+      m.set(r0, frame);
+      sameElements(m.set({ ...r0, ops: [...r0.ops, op] }, frame).elements, chosen);
+      // Deterministic: the same seed picks the same op.
+      assert.deepEqual(actionOp("symmetry", r0, seed), op);
+    }
+  }
+  assert.ok(better > 0, "the busiest slice should beat wedge 0 somewhere");
+  console.log(`symmetry: busiest slice held >20% more drawing than wedge 0 in ${better}/15 cases`);
+});

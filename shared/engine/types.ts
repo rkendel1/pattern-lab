@@ -63,7 +63,7 @@ export type Op = (
   | { k: "recolor"; id: string; ink: number }
   | { k: "palette"; palette: Palette }
   | { k: "param"; key: ParamKey; value: number }
-  | { k: "mirror"; mode: "x" | "y" | "quad" | "kaleido"; n?: number }
+  | { k: "mirror"; mode: "x" | "y" | "quad" | "kaleido"; n?: number; at?: number }
 ) & { by?: By };
 
 export type OpKind = Op["k"];

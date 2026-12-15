@@ -7,7 +7,9 @@ import { FAMILY_PALETTES, PALETTES, paletteByName } from "./palettes.js";
 import { GENERATORS } from "./families/index.js";
 import { hash32, rand } from "./rng.js";
 import { FAMILIES, type Base, type Family, type Op, type Palette, type Recipe } from "./types.js";
-import { effectiveBase } from "./recipe.js";
+import { build, effectiveBase } from "./recipe.js";
+import { busiestWedge } from "./warp.js";
+import { frameFor } from "./types.js";
 
 function paletteFor(family: Family, r: ReturnType<typeof rand>): Palette {
   const names = FAMILY_PALETTES[family];
@@ -94,8 +96,11 @@ export function actionOp(id: ActionId, recipe: Recipe, seed: number): Op {
       return { k: "pinch", x: 0, y: 0, r: 1.2, s: -0.45 };
     case "mirror":
       return { k: "mirror", mode: r.chance(0.7) ? "x" : "quad" };
-    case "symmetry":
-      return { k: "mirror", mode: "kaleido", n: r.pick([4, 5, 6, 6, 8]) };
+    case "symmetry": {
+      // Repeat the busiest slice of what is there now (chosen once, then stored in the op).
+      const n = r.pick([4, 5, 6, 6, 8]);
+      return { k: "mirror", mode: "kaleido", n, at: busiestWedge(build(recipe, frameFor(1), { maxSeg: 0.05 }).elements, n) };
+    }
     case "colors":
       return randomColors(recipe, seed);
   }

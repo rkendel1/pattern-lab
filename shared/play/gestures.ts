@@ -59,13 +59,14 @@ type State =
 export class Gestures {
   private s: State = { k: "idle" };
   private lastTap: { x: number; y: number; t: number } | null = null;
-  private pendingTap: ReturnType<typeof setTimeout> | null = null;
+  private pendingTap: unknown = null;
 
   constructor(
     private readonly out: GestureEvents,
     public brush: Brush = "push",
     public opts: GestureOptions = DEFAULT_GESTURES,
-    private readonly timers: { set: typeof setTimeout; clear: typeof clearTimeout } = { set: setTimeout, clear: clearTimeout },
+    // Wrapped, not passed bare: a browser refuses setTimeout called as a method of another object ("Illegal invocation").
+    private readonly timers: { set(f: () => void, ms: number): unknown; clear(id: unknown): void } = { set: (f, ms) => setTimeout(f, ms), clear: (id) => clearTimeout(id as ReturnType<typeof setTimeout>) },
   ) {}
 
   /** All current touches (the full list, as React Native gives it), at time `t` (ms). */
@@ -88,8 +89,8 @@ export class Gestures {
       const ln = Math.log(scale);
       let op: Op | null = null;
       // Whichever the fingers did more of: turning (twist) or spreading/pinching (explode/compress).
-      if (Math.abs(turn) > 0.12 && Math.abs(turn) * 0.6 > Math.abs(ln)) op = clampWarp({ k: "twist", x: s.mx, y: s.my, r, a: turn * 1.6 });
-      else if (Math.abs(ln) > 0.05) op = clampWarp({ k: "pinch", x: s.mx, y: s.my, r, s: ln * 1.3 });
+      if (Math.abs(turn) > 0.12 && Math.abs(turn) * 0.6 > Math.abs(ln)) op = clampWarp({ k: "twist", x: r3(s.mx), y: r3(s.my), r: r3(r), a: r3(turn * 1.6) });
+      else if (Math.abs(ln) > 0.05) op = clampWarp({ k: "pinch", x: r3(s.mx), y: r3(s.my), r: r3(r), s: r3(ln * 1.3) });
       s.op = op;
       this.out.live(op);
       return;
