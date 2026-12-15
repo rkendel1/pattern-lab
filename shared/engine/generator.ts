@@ -41,9 +41,14 @@ export interface Plan {
 
 export interface Generator {
   family: Family;
+  /** The version new creations get. */
   version: number;
-  plan(ctx: GlobalCtx): Plan;
+  /** Older versions this generator still draws exactly as they were, so saved creations never change. */
+  supports?: readonly number[];
+  plan(ctx: GlobalCtx, version: number): Plan;
 }
+
+export const drawsVersion = (g: Generator, v: number): boolean => v === g.version || (g.supports?.includes(v) ?? false);
 
 export interface Reseed {
   x: number;

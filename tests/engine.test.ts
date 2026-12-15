@@ -42,7 +42,7 @@ function inMode(family: Family, mode: string): Recipe {
 test("every family and mode draws valid elements; versions are identified", () => {
   const modes: Record<Family, string[]> = { geometry: ["nested", "truchet", "mandala", "tessellation"], flow: ["streams", "spirals", "waves"], nature: ["branches", "coral", "cells", "botanical"], retro: ["arches", "sunburst", "groovy", "pop"], linework: ["contours", "weave", "moire", "hatch"] };
   for (const family of FAMILIES) {
-    assert.equal(GENERATORS[family].version, 1);
+    assert.equal(GENERATORS[family].version, family === "retro" ? 2 : 1);
     for (const mode of modes[family]) {
       const r = inMode(family, mode);
       const b = build(r, square);
@@ -249,4 +249,23 @@ test("print reconstruction: a high-resolution render is the same picture as the 
         down[(y * 100 + x) * 3 + c] = s / 16;
       }
   assert.ok(meanDiff(small, down) < 12, `preview and print differ by ${meanDiff(small, down).toFixed(1)}`);
+});
+
+test("saved creations never change: retro version 1 still draws exactly as it did (version 2 is for new ones)", () => {
+  // Hashes recorded from the version 1 code before version 2 existed.
+  const golden = "1:groovy:503d7d960259b049 2:groovy:3cf86f00ab535d71 3:arches:ff0da5afee76c389 6:groovy:100d32020c7c3bc4 10:groovy:dc8721a9bb57d292 11:groovy:775e324e8c63054f";
+  const out: string[] = [];
+  let s = 0, n = 0;
+  while (n < 6) {
+    const r = surprise(++s * 101, { family: "retro" });
+    assert.equal(r.base.generator, 2, "new creations get the current version");
+    r.base.generator = 1;
+    const b = build(r, { hw: 1, hh: 1.4 });
+    if (b.mode !== "groovy" && n >= 3) continue;
+    out.push(`${s}:${b.mode}:${createHash("sha256").update(JSON.stringify(b.elements)).digest("hex").slice(0, 16)}`);
+    n++;
+  }
+  assert.equal(out.join(" "), golden);
+  assert.equal(invalidRecipe({ ...surprise(1, { family: "retro" }), base: { ...surprise(1, { family: "retro" }).base, generator: 1 } }), null);
+  assert.equal(invalidRecipe({ ...surprise(1, { family: "retro" }), base: { ...surprise(1, { family: "retro" }).base, generator: 3 } }), "unsupported generator version");
 });

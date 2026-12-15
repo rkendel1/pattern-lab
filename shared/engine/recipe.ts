@@ -8,7 +8,7 @@
  *
  * `build` is pure: the same recipe, page and options give the same elements.
  */
-import { genCtx, globalCtx, type Period, type Reseed } from "./generator.js";
+import { drawsVersion, genCtx, globalCtx, type Period, type Reseed } from "./generator.js";
 import { GENERATORS } from "./families/index.js";
 import { resample } from "./geom.js";
 import { applyMirror, applyWarp } from "./warp.js";
@@ -51,9 +51,9 @@ export function effectiveBase(base: Base, ops: readonly Op[]): { params: Params;
 export function planOf(recipe: Recipe, ops: readonly Op[] = recipe.ops) {
   const { params, palette } = effectiveBase(recipe.base, ops);
   const gen = GENERATORS[recipe.base.family];
-  if (gen.version !== recipe.base.generator) throw new Error(`${recipe.base.family} generator version ${recipe.base.generator} is not available`);
+  if (!drawsVersion(gen, recipe.base.generator)) throw new Error(`${recipe.base.family} generator version ${recipe.base.generator} is not available`);
   const g = globalCtx(recipe.base.seed, params, palette.inks.length);
-  return { plan: gen.plan(g), g, params, palette };
+  return { plan: gen.plan(g, recipe.base.generator), g, params, palette };
 }
 
 /**
@@ -124,7 +124,7 @@ export function invalidRecipe(r: unknown): string | null {
   if (!x || typeof x !== "object" || x.v !== 1) return "not a Pattern Lab recipe";
   const b = x.base;
   if (!b || !(b.family in GENERATORS)) return "unknown pattern family";
-  if (GENERATORS[b.family].version !== b.generator) return "unsupported generator version";
+  if (!Number.isInteger(b.generator) || !drawsVersion(GENERATORS[b.family], b.generator)) return "unsupported generator version";
   if (!Number.isInteger(b.seed) || b.seed < 0 || b.seed > 0xffffffff) return "bad seed";
   for (const k of ["density", "complexity", "variation", "weight"] as const) if (typeof b.params?.[k] !== "number" || !(b.params[k] >= 0 && b.params[k] <= 1)) return `bad ${k}`;
   const okPalette = (p: Palette | undefined) => !!p && /^#[0-9a-f]{6}$/i.test(p.bg) && Array.isArray(p.inks) && p.inks.length >= 2 && p.inks.length <= 8 && p.inks.every((c) => /^#[0-9a-f]{6}$/i.test(c)) && typeof p.name === "string" && p.name.length <= 40;

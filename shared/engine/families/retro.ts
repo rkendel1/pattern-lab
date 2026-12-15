@@ -43,7 +43,16 @@ function sunburst(g: GenCtx, rays: number, rings: number): Element[] {
   return out;
 }
 
-function groovy(g: GenCtx, count: number, amp: number, angle: number): Element[] {
+/** Version 2 waves: a seeded phase, a second harmonic and a drift from band to band, so the seed shapes the bands. */
+interface Waves {
+  phase: number;
+  drift: number;
+  ratio: number;
+  mix: number;
+  phase2: number;
+}
+
+function groovy(g: GenCtx, count: number, amp: number, angle: number, waves: Waves | null = null): Element[] {
   const { view } = g;
   const reach = Math.hypot(Math.max(-view.x0, view.x1), Math.max(-view.y0, view.y1)) + 0.3;
   const ca = Math.cos(angle), sa = Math.sin(angle);
@@ -52,7 +61,13 @@ function groovy(g: GenCtx, count: number, amp: number, angle: number): Element[]
   const f = (Math.PI * 2) / (gap * lerp(6, 2.5, g.params.complexity));
   const curve = (k: number) => {
     const pts: number[] = [];
-    for (let x = -reach; x <= reach + 0.02; x += 0.02) pts.push(...rot(x, -reach + k * gap + amp * gap * Math.sin(x * f + k * 0.12)));
+    for (let x = -reach; x <= reach + 0.02; x += 0.02) {
+      // Version 1 (kept exactly): one sine, the same for every band but a small shift.
+      const w = waves
+        ? (Math.sin(x * f + waves.phase + k * waves.drift) + waves.mix * Math.sin(x * f * waves.ratio + waves.phase2 - k * waves.drift * 0.7)) / (1 + waves.mix * 0.6)
+        : Math.sin(x * f + k * 0.12);
+      pts.push(...rot(x, -reach + k * gap + amp * gap * w));
+    }
     return pts;
   };
   const out: Element[] = [];
@@ -110,8 +125,9 @@ function pop(g: GenCtx, c: number, N: number): Element[] {
 
 export const retro: Generator = {
   family: "retro",
-  version: 1,
-  plan(ctx): Plan {
+  version: 2,
+  supports: [1],
+  plan(ctx, version): Plan {
     const r = ctx.global("retro");
     const { density, complexity, variation } = ctx.params;
     const mode = r.pick(["arches", "sunburst", "groovy", "pop"] as const);
@@ -123,7 +139,10 @@ export const retro: Generator = {
     if (mode === "sunburst") return { mode, period: null, generate: (g) => sunburst(g, 2 * Math.round(lerp(8, 24, density)), 2 + Math.round(complexity * 4)) };
     if (mode === "groovy") {
       const angle = r.range(-0.6, 0.6);
-      return { mode, period: null, generate: (g) => groovy(g, Math.round(lerp(8, 26, density)), lerp(0.3, 1.1, variation), angle) };
+      // Drawn from their own stream, so version 1's choices (above) are untouched.
+      const w = ctx.global("retro", "waves");
+      const waves: Waves | null = version >= 2 ? { phase: w.range(0, 2 * Math.PI), drift: w.range(-0.45, 0.45), ratio: w.pick([0.5, 1.5, 2, 2.5]), mix: w.range(0.15, 0.7), phase2: w.range(0, 2 * Math.PI) } : null;
+      return { mode, period: null, generate: (g) => groovy(g, Math.round(lerp(8, 26, density)), lerp(0.3, 1.1, variation), angle, waves) };
     }
     const c = lerp(0.6, 0.18, density);
     return { mode, period: { px: 5 * c, py: 5 * c }, generate: (g) => pop(g, c, 5) };
