@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T03:10:31.065Z",
+  "at": "2026-12-15T03:12:26.785Z",
   "environment": "sandbox",
   "note": "Prodigi SANDBOX: catalogue, quotes and test orders only. Nothing was made, shipped or charged.",
-  "calls": 80,
+  "calls": 100,
   "failedCalls": 0,
-  "medianMs": 825,
-  "maxMs": 1195,
+  "medianMs": 881,
+  "maxMs": 3585,
   "products": [
     {
       "product": "poster-11x14",
@@ -316,9 +316,9 @@
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$17.62",
+          "vendor": "$17.61",
           "customer": "$33.50",
-          "grossMargin": "$14.60",
+          "grossMargin": "$14.61",
           "sellable": true,
           "from": "NL"
         }
@@ -609,9 +609,9 @@
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$21.95",
+          "vendor": "$21.93",
           "customer": "$43.50",
-          "grossMargin": "$19.98",
+          "grossMargin": "$20.00",
           "sellable": true,
           "from": "AU"
         },
@@ -927,33 +927,33 @@
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$42.00",
+          "vendor": "$42.04",
           "customer": "$89.00",
-          "grossMargin": "$44.11",
+          "grossMargin": "$44.07",
           "sellable": true,
           "from": "AU"
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$54.57",
+          "vendor": "$54.59",
           "customer": "$90.50",
-          "grossMargin": "$33.00",
+          "grossMargin": "$32.98",
           "sellable": true,
           "from": "NL"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$57.80",
+          "vendor": "$57.83",
           "customer": "$93.00",
-          "grossMargin": "$32.20",
+          "grossMargin": "$32.17",
           "sellable": true,
           "from": "NL"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$58.29",
+          "vendor": "$58.31",
           "customer": "$93.00",
-          "grossMargin": "$31.71",
+          "grossMargin": "$31.69",
           "sellable": true,
           "from": "NL"
         }
@@ -1245,33 +1245,33 @@
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$48.45",
+          "vendor": "$48.49",
           "customer": "$99.00",
-          "grossMargin": "$47.37",
+          "grossMargin": "$47.33",
           "sellable": true,
           "from": "AU"
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$57.13",
+          "vendor": "$57.15",
           "customer": "$100.50",
-          "grossMargin": "$40.15",
+          "grossMargin": "$40.13",
           "sellable": true,
           "from": "NL"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$60.38",
+          "vendor": "$60.41",
           "customer": "$103.00",
-          "grossMargin": "$39.33",
+          "grossMargin": "$39.30",
           "sellable": true,
           "from": "NL"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$60.89",
+          "vendor": "$60.91",
           "customer": "$103.00",
-          "grossMargin": "$38.82",
+          "grossMargin": "$38.80",
           "sellable": true,
           "from": "NL"
         }
@@ -1560,9 +1560,9 @@
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$39.42",
+          "vendor": "$39.45",
           "customer": "$79.00",
-          "grossMargin": "$36.98",
+          "grossMargin": "$36.95",
           "sellable": true,
           "from": "AU"
         },
@@ -2895,9 +2895,9 @@
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$24.79",
+          "vendor": "$24.78",
           "customer": "$37.50",
-          "grossMargin": "$11.32",
+          "grossMargin": "$11.33",
           "sellable": true,
           "from": "IT"
         }
@@ -3179,9 +3179,9 @@
       "quotes": {
         "US": {
           "method": "Standard",
-          "vendor": "$18.57",
+          "vendor": "$18.56",
           "customer": "$38.00",
-          "grossMargin": "$18.02",
+          "grossMargin": "$18.03",
           "sellable": true,
           "from": "US"
         },
@@ -3211,25 +3211,25 @@
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$24.38",
+          "vendor": "$24.37",
           "customer": "$37.50",
-          "grossMargin": "$11.73",
+          "grossMargin": "$11.74",
           "sellable": true,
           "from": "IT"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$24.59",
+          "vendor": "$24.58",
           "customer": "$37.50",
-          "grossMargin": "$11.52",
+          "grossMargin": "$11.53",
           "sellable": true,
           "from": "IT"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$24.79",
+          "vendor": "$24.78",
           "customer": "$37.50",
-          "grossMargin": "$11.32",
+          "grossMargin": "$11.33",
           "sellable": true,
           "from": "IT"
         }
@@ -3274,5 +3274,74 @@
       "ms": 732
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "product": "poster-11x14",
+      "sku": "GLOBAL-BLP-11X14",
+      "asset": "https://raw.githubusercontent.com/rkendel1/pattern-lab/claude/trusting-hopper-u181m2/docs/evidence/print-files/poster-11x14.png",
+      "assetSha256": "c66a8b90cb89987f932199dedf1544588693bc939a8ab467cd3537fde1fd6562",
+      "printFilePx": [
+        3307,
+        4192
+      ],
+      "orderId": "pl_sandbox_poster-11x14_mxo4lf1w",
+      "vendorOrderId": "ord_1221848",
+      "first": "created",
+      "replaySameOrder": true,
+      "found": true,
+      "cancel": "cancelled",
+      "cancelAgain": "not-cancellable"
+    },
+    {
+      "product": "framed-11x14-black",
+      "sku": "GLOBAL-CFP-11X14",
+      "asset": "https://raw.githubusercontent.com/rkendel1/pattern-lab/claude/trusting-hopper-u181m2/docs/evidence/print-files/framed-11x14-black.png",
+      "assetSha256": "c66a8b90cb89987f932199dedf1544588693bc939a8ab467cd3537fde1fd6562",
+      "printFilePx": [
+        3307,
+        4192
+      ],
+      "orderId": "pl_sandbox_framed-11x14-black_mxo4lj81",
+      "vendorOrderId": "ord_1221849",
+      "first": "created",
+      "replaySameOrder": true,
+      "found": true,
+      "cancel": "cancelled",
+      "cancelAgain": "not-cancellable"
+    },
+    {
+      "product": "canvas-12x16",
+      "sku": "GLOBAL-CAN-12X16",
+      "asset": "https://raw.githubusercontent.com/rkendel1/pattern-lab/claude/trusting-hopper-u181m2/docs/evidence/print-files/canvas-12x16.png",
+      "assetSha256": "7e7ad70780f7cea5630770859b0b9fd4f21d59fd2123df021c62b891bc94468f",
+      "printFilePx": [
+        3654,
+        4854
+      ],
+      "orderId": "pl_sandbox_canvas-12x16_mxo4lluk",
+      "vendorOrderId": "ord_1221850",
+      "first": "created",
+      "replaySameOrder": true,
+      "found": true,
+      "cancel": "cancelled",
+      "cancelAgain": "not-cancellable"
+    },
+    {
+      "product": "case-ip17pr",
+      "sku": "GLOBAL-TECH-IP17PR-CS-G",
+      "asset": "https://raw.githubusercontent.com/rkendel1/pattern-lab/claude/trusting-hopper-u181m2/docs/evidence/print-files/case-ip17pr.png",
+      "assetSha256": "c3ab969fba4ec0eba2d611c1a4087982f64eb8a4328500173344a285f206978a",
+      "printFilePx": [
+        1233,
+        2091
+      ],
+      "orderId": "pl_sandbox_case-ip17pr_mxo4lnu0",
+      "vendorOrderId": "ord_1221851",
+      "first": "created",
+      "replaySameOrder": true,
+      "found": true,
+      "cancel": "cancelled",
+      "cancelAgain": "not-cancellable"
+    }
+  ]
 }
