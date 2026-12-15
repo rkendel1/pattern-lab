@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-15T03:14:25.308Z",
+  "server": "feltkit dev (local)",
+  "clients": "FeltKitClient over HTTP, bearer sessions, one per device; SessionSync from shared/play/sync.ts",
+  "ms": 1852,
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "invitations accepted: three participants, from three devices",
+      "ok": true,
+      "detail": "Ada Lovelace,Bea,Cal"
+    },
+    {
+      "name": "simultaneous changes from two devices: both land, once each, in one order",
+      "ok": true,
+      "detail": "1:swirl:Ada Lovelace 2:pinch:Ada Lovelace"
+    },
+    {
+      "name": "a change out of turn is refused and never shown to anyone",
+      "ok": true,
+      "detail": "It's someone else's turn."
+    },
+    {
+      "name": "a lost response: sent again with the same id, applied exactly once",
+      "ok": true,
+      "detail": "1:swirl:Ada Lovelace 2:pinch:Ada Lovelace 3:twist:Ada Lovelace (lost 1)"
+    },
+    {
+      "name": "duplicate and out-of-order rows change nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline: the change stays on the phone (shown), then lands once on reconnect",
+      "ok": true,
+      "detail": "{\"pending\":1,\"shown\":4,\"server\":3} → 1:swirl:Ada Lovelace 2:pinch:Ada Lovelace 3:twist:Ada Lovelace 4:ripple:Bea (refused while offline 3×)"
+    },
+    {
+      "name": "undo is shared: every device shows the same artwork",
+      "ok": true,
+      "detail": "1:swirl:Ada Lovelace 2:pinch:Ada Lovelace 3:twist:Ada Lovelace 4:ripple:Bea 5:undo 4:Bea"
+    },
+    {
+      "name": "session restore: the reopened app is the same guest, sees everything, and holds the turn",
+      "ok": true,
+      "detail": "saved Cal, same principal true"
+    },
+    {
+      "name": "the restored guest's change reaches everyone",
+      "ok": true,
+      "detail": "1:swirl:Ada Lovelace 2:pinch:Ada Lovelace 3:twist:Ada Lovelace 4:ripple:Bea 5:undo 4:Bea 6:drag:Cal"
+    },
+    {
+      "name": "unauthorized: an uninvited member, another session, a guest's account reach, host-only actions, signed out",
+      "ok": true,
+      "detail": "memberNotInvited → NOT_FOUND; memberNotInvitedOps → NOT_FOUND; guestOtherSession → NOT_FOUND; guestOwnCreations → FORBIDDEN; guestInvites → FORBIDDEN; guestRemoves → FORBIDDEN; guestEnds → FORBIDDEN; signedOut → UNAUTHORIZED"
+    },
+    {
+      "name": "removed: the guest's change is refused, reading and rejoining fail, the link can't be resumed or redeemed",
+      "ok": true,
+      "detail": "{\"change\":\"The session token is invalid or expired. Sign in again.\",\"read\":\"UNAUTHORIZED: Authentication is required\",\"rejoin\":\"UNAUTHORIZED: Authentication is required\",\"resume\":true,\"redeem\":\"UNAUTHORIZED: This guest link is not valid: it was withdrawn, it expired, or it never existed.\"}"
+    },
+    {
+      "name": "the others play on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all remaining devices hold the same ordered changes and build the same artwork",
+      "ok": true,
+      "detail": "1:swirl:Ada Lovelace 2:pinch:Ada Lovelace 3:twist:Ada Lovelace 4:ripple:Bea 5:undo 4:Bea 6:drag:Cal"
+    },
+    {
+      "name": "ended: a change after the end is refused",
+      "ok": true,
+      "detail": "This session has ended."
+    }
+  ]
+}
