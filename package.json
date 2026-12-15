@@ -1,0 +1,38 @@
+{
+  "name": "pattern-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "feltkit dev",
+    "build": "feltkit build",
+    "start": "feltkit start",
+    "test": "feltkit test",
+    "inspect": "feltkit inspect",
+    "typecheck": "tsc --noEmit",
+    "build:ios": "feltkit build ios",
+    "typecheck:native": "node scripts/typecheck-native.mjs",
+    "samples": "node --import tsx scripts/samples.mts",
+    "screenshots": "node --import tsx scripts/screens/run.mts"
+  },
+  "dependencies": {
+    "@appport/prodigi": "file:vendor/appport-prodigi-0.1.0.tgz",
+    "@feltdb/commerce": "file:vendor/feltdb-commerce-0.1.0.tgz",
+    "@feltdb/feltkit": "0.6.6",
+    "@feltdb/raster": "file:vendor/feltdb-raster-0.1.0.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "esbuild": "0.28.2",
+    "pngjs": "^7.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
