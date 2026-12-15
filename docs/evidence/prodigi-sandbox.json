@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T02:38:14.242Z",
+  "at": "2026-12-15T03:10:31.065Z",
   "environment": "sandbox",
   "note": "Prodigi SANDBOX: catalogue, quotes and test orders only. Nothing was made, shipped or charged.",
   "calls": 80,
   "failedCalls": 0,
-  "medianMs": 840,
-  "maxMs": 1587,
+  "medianMs": 825,
+  "maxMs": 1195,
   "products": [
     {
       "product": "poster-11x14",
@@ -284,17 +284,17 @@
         },
         "GB": {
           "method": "Standard",
-          "vendor": "$15.03",
+          "vendor": "$15.04",
           "customer": "$31.50",
-          "grossMargin": "$15.25",
+          "grossMargin": "$15.24",
           "sellable": true,
           "from": "GB"
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$17.40",
+          "vendor": "$17.42",
           "customer": "$33.50",
-          "grossMargin": "$14.82",
+          "grossMargin": "$14.80",
           "sellable": true,
           "from": "AU"
         },
@@ -308,17 +308,17 @@
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$18.87",
+          "vendor": "$18.88",
           "customer": "$34.50",
-          "grossMargin": "$14.32",
+          "grossMargin": "$14.31",
           "sellable": true,
           "from": "NL"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$17.61",
+          "vendor": "$17.62",
           "customer": "$33.50",
-          "grossMargin": "$14.61",
+          "grossMargin": "$14.60",
           "sellable": true,
           "from": "NL"
         }
@@ -609,9 +609,9 @@
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$21.91",
+          "vendor": "$21.95",
           "customer": "$43.50",
-          "grossMargin": "$20.02",
+          "grossMargin": "$19.98",
           "sellable": true,
           "from": "AU"
         },
@@ -625,17 +625,17 @@
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$21.45",
+          "vendor": "$21.46",
           "customer": "$44.50",
-          "grossMargin": "$21.45",
+          "grossMargin": "$21.44",
           "sellable": true,
           "from": "NL"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$21.64",
+          "vendor": "$21.65",
           "customer": "$44.50",
-          "grossMargin": "$21.26",
+          "grossMargin": "$21.25",
           "sellable": true,
           "from": "NL"
         }
@@ -1237,33 +1237,33 @@
         },
         "GB": {
           "method": "Standard",
-          "vendor": "$61.63",
+          "vendor": "$61.67",
           "customer": "$99.50",
-          "grossMargin": "$34.68",
+          "grossMargin": "$34.64",
           "sellable": true,
           "from": "GB"
         },
         "AU": {
           "method": "Standard",
-          "vendor": "$48.39",
+          "vendor": "$48.45",
           "customer": "$99.00",
-          "grossMargin": "$47.43",
+          "grossMargin": "$47.37",
           "sellable": true,
           "from": "AU"
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$57.12",
+          "vendor": "$57.13",
           "customer": "$100.50",
-          "grossMargin": "$40.16",
+          "grossMargin": "$40.15",
           "sellable": true,
           "from": "NL"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$60.37",
+          "vendor": "$60.38",
           "customer": "$103.00",
-          "grossMargin": "$39.34",
+          "grossMargin": "$39.33",
           "sellable": true,
           "from": "NL"
         },
@@ -2547,25 +2547,25 @@
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$24.37",
+          "vendor": "$24.38",
           "customer": "$37.50",
-          "grossMargin": "$11.74",
+          "grossMargin": "$11.73",
           "sellable": true,
           "from": "IT"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$24.58",
+          "vendor": "$24.59",
           "customer": "$37.50",
-          "grossMargin": "$11.53",
+          "grossMargin": "$11.52",
           "sellable": true,
           "from": "IT"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$24.78",
+          "vendor": "$24.79",
           "customer": "$37.50",
-          "grossMargin": "$11.33",
+          "grossMargin": "$11.32",
           "sellable": true,
           "from": "IT"
         }
@@ -2879,25 +2879,25 @@
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$24.37",
+          "vendor": "$24.38",
           "customer": "$37.50",
-          "grossMargin": "$11.74",
+          "grossMargin": "$11.73",
           "sellable": true,
           "from": "IT"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$24.58",
+          "vendor": "$24.59",
           "customer": "$37.50",
-          "grossMargin": "$11.53",
+          "grossMargin": "$11.52",
           "sellable": true,
           "from": "IT"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$24.78",
+          "vendor": "$24.79",
           "customer": "$37.50",
-          "grossMargin": "$11.33",
+          "grossMargin": "$11.32",
           "sellable": true,
           "from": "IT"
         }
@@ -3179,9 +3179,9 @@
       "quotes": {
         "US": {
           "method": "Standard",
-          "vendor": "$18.56",
+          "vendor": "$18.57",
           "customer": "$38.00",
-          "grossMargin": "$18.03",
+          "grossMargin": "$18.02",
           "sellable": true,
           "from": "US"
         },
@@ -3211,31 +3211,68 @@
         },
         "DE": {
           "method": "Standard",
-          "vendor": "$24.37",
+          "vendor": "$24.38",
           "customer": "$37.50",
-          "grossMargin": "$11.74",
+          "grossMargin": "$11.73",
           "sellable": true,
           "from": "IT"
         },
         "FR": {
           "method": "Standard",
-          "vendor": "$24.58",
+          "vendor": "$24.59",
           "customer": "$37.50",
-          "grossMargin": "$11.53",
+          "grossMargin": "$11.52",
           "sellable": true,
           "from": "IT"
         },
         "NL": {
           "method": "Standard",
-          "vendor": "$24.78",
+          "vendor": "$24.79",
           "customer": "$37.50",
-          "grossMargin": "$11.33",
+          "grossMargin": "$11.32",
           "sellable": true,
           "from": "IT"
         }
       }
     }
   ],
-  "printFiles": [],
+  "printFiles": [
+    {
+      "product": "poster-11x14",
+      "file": "poster-11x14.png",
+      "widthPx": 3307,
+      "heightPx": 4192,
+      "sha256": "c66a8b90cb89987f932199dedf1544588693bc939a8ab467cd3537fde1fd6562",
+      "bytes": 1733000,
+      "ms": 3421
+    },
+    {
+      "product": "framed-11x14-black",
+      "file": "framed-11x14-black.png",
+      "widthPx": 3307,
+      "heightPx": 4192,
+      "sha256": "c66a8b90cb89987f932199dedf1544588693bc939a8ab467cd3537fde1fd6562",
+      "bytes": 1733000,
+      "ms": 3158
+    },
+    {
+      "product": "canvas-12x16",
+      "file": "canvas-12x16.png",
+      "widthPx": 3654,
+      "heightPx": 4854,
+      "sha256": "7e7ad70780f7cea5630770859b0b9fd4f21d59fd2123df021c62b891bc94468f",
+      "bytes": 1926771,
+      "ms": 3764
+    },
+    {
+      "product": "case-ip17pr",
+      "file": "case-ip17pr.png",
+      "widthPx": 1233,
+      "heightPx": 2091,
+      "sha256": "c3ab969fba4ec0eba2d611c1a4087982f64eb8a4328500173344a285f206978a",
+      "bytes": 630870,
+      "ms": 732
+    }
+  ],
   "orders": []
 }
